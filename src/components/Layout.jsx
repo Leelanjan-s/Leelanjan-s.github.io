@@ -99,9 +99,9 @@ export default function Layout() {
       <main className="container page-shell">
         <motion.div
           key={location.pathname}
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.16, ease: 'easeOut' }}
+          initial={shouldReduceMotion ? false : { y: 6 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
         >
           <Outlet />
         </motion.div>
