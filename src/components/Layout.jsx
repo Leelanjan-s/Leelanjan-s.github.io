@@ -31,7 +31,6 @@ export default function Layout() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="site-logo">
-            <span className="site-logo-mark">{PROFILE.logo}</span>
             <span>{PROFILE.name}</span>
           </Link>
 
@@ -109,8 +108,8 @@ export default function Layout() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span style={{ fontWeight: 700 }}>
-            <span className="site-logo-mark">{PROFILE.logo}</span> {PROFILE.name}
+          <span style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text)' }}>
+            {PROFILE.name}
           </span>
           <div className="footer-links">
             <Link to="/">Home</Link>
