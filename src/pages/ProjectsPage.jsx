@@ -37,13 +37,13 @@ export default function ProjectsPage() {
       </div>
 
       <div className="projects-grid-two">
-        {filteredProjects.map((project, index) => (
+        {filteredProjects.map((project) => (
           <motion.div
             key={project.slug}
             layout={!shouldReduceMotion}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: shouldReduceMotion ? 0 : index * 0.05, ease: 'easeOut' }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
             whileHover={shouldReduceMotion ? undefined : { y: -4 }}
           >
             <Link to={`/projects/${project.slug}`} className="project-card">

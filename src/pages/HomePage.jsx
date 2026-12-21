@@ -137,8 +137,8 @@ export default function HomePage() {
         aria-label="Projects I've worked on"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
       >
         <div className="accent-bar" />
         <h2 className="section-title">Projects I’ve worked on</h2>
@@ -179,8 +179,8 @@ export default function HomePage() {
         className="bottom-three-col"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
       >
         <div>
           <div className="accent-bar" />

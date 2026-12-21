@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Menu } from 'lucide-react';
 import { PROFILE } from '../data/resume';
 
@@ -97,17 +97,14 @@ export default function Layout() {
       </header>
 
       <main className="container page-shell">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={location.pathname}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.16, ease: 'easeOut' }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer className="site-footer">
