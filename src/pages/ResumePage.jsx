@@ -1,64 +1,125 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import {
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
-  OTHER_CERTIFICATIONS,
+  NON_ANTHROPIC_CERTIFICATIONS,
   PROFILE,
-  RESUME_WORK,
+  RESUME_PROJECTS,
   SKILLS,
   VOLUNTEERING,
 } from '../data/resume';
 
 export default function ResumePage() {
+  const shouldReduceMotion = useReducedMotion();
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 0.8', 'end 0.7'],
+  });
+
   useEffect(() => {
-    document.title = 'Resume — Leelanjan S';
+    document.title = `Resume — ${PROFILE.name}`;
   }, []);
 
   return (
     <article>
-      <header className="resume-header">
+      <div className="accent-bar" />
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          gap: '1.25rem',
+          marginBottom: '2rem',
+        }}
+      >
         <div>
-          <h1 className="display-title page-title">{PROFILE.name}</h1>
-          <p className="resume-role">{PROFILE.role}</p>
-          <p className="muted-lead" style={{ maxWidth: '34rem' }}>
-            {PROFILE.summary}
+          <h1 className="page-title" style={{ marginBottom: '0.35rem' }}>
+            {PROFILE.name}
+          </h1>
+          <p style={{ margin: 0, fontWeight: 700, color: 'var(--primary)' }}>{PROFILE.role}</p>
+          <p className="muted-text" style={{ marginTop: '0.45rem', fontSize: '0.9rem' }}>
+            {PROFILE.location} · {PROFILE.phone} · {PROFILE.email}
           </p>
         </div>
 
-        <div className="resume-meta">
-          <div className="muted-lead" style={{ fontSize: '0.875rem' }}>
-            <div>{PROFILE.location}</div>
-            <div>{PROFILE.email}</div>
-          </div>
-          <a href={PROFILE.resumePdfUrl} download className="btn btn-primary">
-            Download PDF
-          </a>
-        </div>
-      </header>
+        <motion.a
+          href={PROFILE.resumePdfUrl}
+          download
+          className="btn btn-primary"
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+        >
+          Download PDF ↓
+        </motion.a>
+      </div>
 
-      <div className="detail-sections">
-        <section className="detail-row">
-          <h2 className="section-heading">Experience</h2>
-          <div className="timeline">
+      <div className="warm-card detail-card" style={{ marginTop: 0, marginBottom: '2rem' }}>
+        <h2 className="sub-heading">Summary</h2>
+        <p className="muted-text">{PROFILE.summary}</p>
+      </div>
+
+      <div className="resume-grid">
+        <div>
+          <h2 className="sub-heading" style={{ fontSize: '1.35rem', marginBottom: '1rem' }}>
+            Experience
+          </h2>
+          <div className="timeline-wrap" ref={timelineRef}>
+            <div className="timeline-track" aria-hidden="true">
+              <motion.div
+                className="timeline-fill"
+                style={shouldReduceMotion ? undefined : { scaleY: scrollYProgress }}
+              />
+            </div>
+
             {EXPERIENCE.map((item) => (
-              <div key={`${item.period}-${item.title}`} className="timeline-item">
-                <div className="timeline-date">{item.period}</div>
-                <div>
-                  <div className="timeline-title">{item.title}</div>
-                  <div className="timeline-desc">{item.description}</div>
-                </div>
-              </div>
+              <section key={`${item.period}-${item.title}`} className="warm-card exp-card">
+                <div className="exp-date">{item.period}</div>
+                <h3 className="exp-title">{item.title}</h3>
+                <p className="muted-text" style={{ fontSize: '0.9rem' }}>
+                  {item.summary}
+                </p>
+                {item.achievements && item.achievements.length > 0 && (
+                  <ul className="exp-bullets">
+                    {item.achievements.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
             ))}
           </div>
-        </section>
 
-        <section className="detail-row">
-          <h2 className="section-heading">Skills</h2>
-          <div className="skills-grid">
+          <h2 className="sub-heading" style={{ fontSize: '1.35rem', margin: '2rem 0 1rem' }}>
+            Projects
+          </h2>
+          {RESUME_PROJECTS.map((proj) => (
+            <section key={proj.title} className="warm-card detail-card" style={{ marginTop: 0, marginBottom: '1rem' }}>
+              <h3 className="exp-title">{proj.title}</h3>
+              <p style={{ margin: '0 0 0.45rem', fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)' }}>
+                {proj.stack}
+              </p>
+              <ul className="exp-bullets" style={{ marginTop: 0 }}>
+                {proj.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+
+        <div>
+          <section className="warm-card detail-card" style={{ marginTop: 0 }}>
+            <h2 className="sub-heading" style={{ fontSize: '1.25rem' }}>
+              Skills
+            </h2>
             {SKILLS.map((group) => (
-              <div key={group.category} className="skill-group">
-                <div className="skill-group-label">{group.category}</div>
+              <div key={group.category} style={{ marginBottom: '1.15rem' }}>
+                <h3 style={{ margin: '0 0 0.45rem', fontSize: '0.95rem', fontWeight: 800 }}>
+                  {group.category}
+                </h3>
                 <div className="chip-list">
                   {group.items.map((skill) => (
                     <span key={skill} className="chip">
@@ -68,60 +129,46 @@ export default function ResumePage() {
                 </div>
               </div>
             ))}
-          </div>
-        </section>
+          </section>
 
-        <section className="detail-row">
-          <h2 className="section-heading">Work</h2>
-          <div>
-            <div className="work-featured">
-              <h3 className="work-card-title">{RESUME_WORK.featured.title}</h3>
-              <p className="work-card-desc">{RESUME_WORK.featured.description}</p>
-            </div>
-
-            <div className="work-two-col">
-              {RESUME_WORK.items.map((item) => (
-                <div key={item.title} className="work-card">
-                  <h3 className="work-card-title">{item.title}</h3>
-                  <p className="work-card-desc">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="detail-row">
-          <h2 className="section-heading">Certifications</h2>
-          <div>
-            <div className="work-two-col">
-              {CERTIFICATIONS.map((cert) => (
-                <div key={cert.title} className="work-card">
-                  <h3 className="work-card-title">{cert.title}</h3>
-                  <p className="work-card-desc">{cert.issuer}</p>
-                </div>
-              ))}
-            </div>
-            <p className="muted-lead" style={{ fontSize: '0.85rem', marginTop: '1.25rem' }}>
-              {OTHER_CERTIFICATIONS}
+          <section className="warm-card detail-card">
+            <h2 className="sub-heading">Education</h2>
+            <p style={{ margin: '0 0 0.2rem', fontWeight: 700 }}>{EDUCATION.degree}</p>
+            <p className="muted-text" style={{ fontSize: '0.9rem' }}>
+              {EDUCATION.school}
             </p>
-          </div>
-        </section>
+          </section>
 
-        <section className="detail-row">
-          <h2 className="section-heading">Education</h2>
-          <div>
-            <h3 className="work-card-title">{EDUCATION.degree}</h3>
-            <p className="work-card-desc">{EDUCATION.school}</p>
-          </div>
-        </section>
+          <section className="warm-card detail-card">
+            <h2 className="sub-heading">Certifications, Anthropic 2026</h2>
+            <ul className="exp-bullets" style={{ marginTop: 0 }}>
+              {CERTIFICATIONS.map((cert) => (
+                <li key={cert.title}>
+                  <strong>{cert.title}</strong> ({cert.issuer})
+                </li>
+              ))}
+            </ul>
 
-        <section className="detail-row">
-          <h2 className="section-heading">Volunteering</h2>
-          <div>
-            <h3 className="work-card-title">{VOLUNTEERING.organization}</h3>
-            <p className="work-card-desc">{VOLUNTEERING.description}</p>
-          </div>
-        </section>
+            <h3 style={{ margin: '1rem 0 0.4rem', fontSize: '0.95rem', fontWeight: 800 }}>
+              Additional certifications
+            </h3>
+            <ul className="exp-bullets" style={{ marginTop: 0 }}>
+              {NON_ANTHROPIC_CERTIFICATIONS.map((cert) => (
+                <li key={cert.title}>
+                  <strong>{cert.title}</strong> ({cert.issuer})
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="warm-card detail-card">
+            <h2 className="sub-heading">Volunteering</h2>
+            <p style={{ margin: '0 0 0.2rem', fontWeight: 700 }}>{VOLUNTEERING.organization}</p>
+            <p className="muted-text" style={{ fontSize: '0.9rem' }}>
+              {VOLUNTEERING.description}
+            </p>
+          </section>
+        </div>
       </div>
     </article>
   );
