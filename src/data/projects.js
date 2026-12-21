@@ -146,8 +146,8 @@ export const PROJECTS = [
       'OBLIQUE Creative Studio Website: a single-page React and Vite showcase with smooth scrolling, theme switching, and Zod-validated inquiry forms.',
     stack: 'React 18, Vite, Tailwind CSS, Framer Motion, Lenis, React Hook Form, Zod',
     featured: false,
-    thumbnail: '/screenshots/website/hero.png',
-    thumbnailAlt: 'Oblique Creative Studio landing page',
+    thumbnail: '/screenshots/website/work.png',
+    thumbnailAlt: 'Oblique Creative Studio selected work grid',
     overview:
       'Oblique is a single-page creative product studio showcase built with React 18, Vite, and Tailwind CSS, featuring momentum scrolling, light/dark theme persistence, filterable work grids, and validated inquiry forms.',
     problem:
@@ -167,6 +167,10 @@ export const PROJECTS = [
     contribution:
       'Implemented the React component structure, Tailwind styling, theme persistence, scroll animations, and Zod-validated inquiry form.',
     screenshots: [
+      {
+        src: '/screenshots/website/work.png',
+        caption: 'Oblique Studio filterable selected work grid',
+      },
       {
         src: '/screenshots/website/hero.png',
         caption: 'Oblique Studio hero section and navigation',
