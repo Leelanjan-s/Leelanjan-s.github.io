@@ -88,6 +88,10 @@ export const PROJECTS = [
         src: '/screenshots/ai-doc-intel/review.png',
         caption: 'Human-in-the-loop Review Queue showing low-confidence documents flagged for audit',
       },
+      {
+        src: '/screenshots/ai-doc-intel/audit-extract.png',
+        caption: 'Side-by-side Audit Extract view with field confidence scores and supporting pgvector chunks',
+      },
     ],
     walkthroughPlan: [
       '0:00–0:15 — Sign in and upload a multi-page sample invoice PDF',
