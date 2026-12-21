@@ -82,7 +82,11 @@ export const PROJECTS = [
     screenshots: [
       {
         src: '/screenshots/ai-doc-intel/dashboard.png',
-        caption: 'DocIntel AI platform connected to the FastAPI and pgvector backend',
+        caption: 'DocIntel AI dashboard with processing metrics, agent latency, and routing outcomes',
+      },
+      {
+        src: '/screenshots/ai-doc-intel/review.png',
+        caption: 'Human-in-the-loop Review Queue showing low-confidence documents flagged for audit',
       },
     ],
     walkthroughPlan: [
