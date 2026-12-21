@@ -110,8 +110,8 @@ export const PROJECTS = [
       'A FastAPI and Jinja2 course platform with role-based dashboards, quiz management, email notifications, and Stripe checkout.',
     stack: 'FastAPI, SQLAlchemy, SQLite, Jinja2, Stripe, JWT, Passlib',
     featured: false,
-    thumbnail: '/screenshots/online-course-v2/login.png',
-    thumbnailAlt: 'online-course-v2 sign-in and dashboard',
+    thumbnail: '/screenshots/online-course-v2/student-dashboard.png',
+    thumbnailAlt: 'online-course-v2 student dashboard with enrolled courses and Stripe enrollment',
     overview:
       'A server-rendered online learning application built with FastAPI and Jinja2 templates, backed by SQLAlchemy and SQLite. It supports separate admin, teacher, and student flows from course creation through paid enrollment.',
     problem:
@@ -132,6 +132,18 @@ export const PROJECTS = [
     contribution:
       'Built the FastAPI routes, SQLAlchemy data models, JWT authentication, Stripe payment integration, and Jinja2 templates.',
     screenshots: [
+      {
+        src: '/screenshots/online-course-v2/student-dashboard.png',
+        caption: 'Student dashboard with owned courses, video player access, and Stripe enrollment',
+      },
+      {
+        src: '/screenshots/online-course-v2/teacher-dashboard.png',
+        caption: 'Teacher portal for uploading videos/files/quizzes and tracking student progress',
+      },
+      {
+        src: '/screenshots/online-course-v2/admin-dashboard.png',
+        caption: 'Admin panel for managing users, instructors, and course pricing',
+      },
       {
         src: '/screenshots/online-course-v2/login.png',
         caption: 'Sign-in and registration view for students, teachers, and admins',
