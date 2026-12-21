@@ -137,6 +137,10 @@ export const PROJECTS = [
         caption: 'Student dashboard with owned courses, video player access, and Stripe enrollment',
       },
       {
+        src: '/screenshots/online-course-v2/course-player.png',
+        caption: 'Course player with lesson sidebar and video/content tracking',
+      },
+      {
         src: '/screenshots/online-course-v2/teacher-dashboard.png',
         caption: 'Teacher portal for uploading videos/files/quizzes and tracking student progress',
       },
