@@ -1,10 +1,23 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { PROFILE } from '../data/resume';
 
 export default function Layout() {
   const menuRef = useRef(null);
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('portfolio-theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   const closeMenu = () => {
     if (menuRef.current && typeof menuRef.current.hidePopover === 'function') {
@@ -25,6 +38,16 @@ export default function Layout() {
           </Link>
 
           <nav className="site-nav" aria-label="Primary">
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light brown mode'}
+              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light brown mode'}
+            >
+              {theme === 'light' ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+            </button>
+
             <button
               className="menu-button"
               type="button"

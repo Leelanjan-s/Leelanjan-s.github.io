@@ -23,6 +23,10 @@
       rel="stylesheet"
     />
     <script>
+      (function () {
+        var saved = localStorage.getItem('portfolio-theme');
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      })();
       // Restore SPA route redirected by GitHub Pages 404.html
       (function (l) {
         if (l.search[1] === '/') {
