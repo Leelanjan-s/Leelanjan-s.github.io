@@ -119,7 +119,7 @@ export const PROJECTS = [
     cardDesc: 'Course platform with quizzes and checkout.',
     cardTags: ['FastAPI', 'SQLAlchemy', 'Stripe'],
     stackTags: ['FastAPI', 'SQLAlchemy', 'SQLite', 'Jinja2', 'Stripe', 'JWT', 'Passlib'],
-    thumbnail: '/screenshots/online-course-v2/student-dashboard.png',
+    thumbnail: '/screenshots/online-course-v2/student-dashboard.png?v=2',
     thumbnailAlt: 'online-course-v2 student dashboard with enrolled courses',
     overview:
       'A server-rendered online learning application built with FastAPI and Jinja2 templates, backed by SQLAlchemy and SQLite, supporting separate admin, teacher, and student flows.',
@@ -142,7 +142,7 @@ export const PROJECTS = [
     ],
     screenshots: [
       {
-        src: '/screenshots/online-course-v2/student-dashboard.png',
+        src: '/screenshots/online-course-v2/student-dashboard.png?v=2',
         caption: 'Student dashboard with owned courses, video player access, and Stripe enrollment',
       },
       {
@@ -150,11 +150,11 @@ export const PROJECTS = [
         caption: 'Course player with active YouTube lesson and sidebar content tracking',
       },
       {
-        src: '/screenshots/online-course-v2/teacher-dashboard.png',
+        src: '/screenshots/online-course-v2/teacher-dashboard.png?v=2',
         caption: 'Teacher portal for uploading videos/files/quizzes and tracking student progress',
       },
       {
-        src: '/screenshots/online-course-v2/admin-dashboard.png',
+        src: '/screenshots/online-course-v2/admin-dashboard.png?v=2',
         caption: 'Admin panel for managing users, instructors, and course pricing',
       },
       {
